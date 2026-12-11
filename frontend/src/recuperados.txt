@@ -1,0 +1,211 @@
+/Users/lambda/Tutoriais/blog-post/frontend/tailwind.config.ts fully copied
+/Users/lambda/Tutoriais/blog-post/frontend/src/styles/globals.css fully copied
+/Users/lambda/Tutoriais/blog-post/frontend/src/ui/design-system/typography/Typography.tsx
+
+⚠️ new vite.config.ts needs to be created, with automatic one, Tailwind doesn't work
+/Users/lambda/dev/projetos/almoxarifado/frontend/vite.config.ts
+Explicitly configure PostCSS plugins in Vite
+
+
+_____________________________________________________________________
+
+/Users/lambda/Tutoriais/blog-post/frontend/tailwind.config.ts
+
+import type { Config } from "tailwindcss";
+
+const config: Config = {
+  content: ["./src/**/*.{js,ts,jsx,tsx,mdx,html}"],
+  theme: {
+    borderRadius: {
+      DEFAULT: "10px"
+    },
+    colors: {
+      white: "#ffffff", 
+      primary: {
+        200: "#efeffc",
+        300: "#cfd0f6",
+        400: "#7f81e8",
+        DEFAULT: "#5f62e2",
+        600: "#5658cb",
+      },
+      secondary: {
+        200: "#eaf8f4",
+        300: "#bfe9de",
+        400: "#56c4a7",
+        DEFAULT: "#2ab691",
+        600: "#26a482",
+      },
+
+      gray: {
+        300: "#fafafafa",
+        400: "#f2f2f2",
+        500: "#e5e5e5",
+        600: "#b2b2b2",
+        700: "#808080",
+        800: "#333333",
+        DEFAULT: "#1d1d1d",
+      },
+
+      alert: {
+        warning: "#FEB72F",
+        danger: "#FF4444",
+        success: "#90DA91"
+
+      },
+    },
+    fontSize: {
+      "8xl": ["120px", {lineHeight: "120px", letterSpacing: "-6px", fontWeight: "500",}],
+      "7xl": ["72px", {lineHeight: "80px", letterSpacing: "-4.5px", fontWeight: "600",}],
+      "6xl": ["55px", {lineHeight: "60px", letterSpacing: "-2.5px", fontWeight: "500",}],
+      "5xl": ["48px", {lineHeight: "54px", letterSpacing: "-1.6px", fontWeight: "500",}],
+      "4xl": ["36px", {lineHeight: "44px", letterSpacing: "-1.2px", fontWeight: "500",}],
+      "3xl": ["28px", {lineHeight: "34px", letterSpacing: "-0.8px", fontWeight: "500",}],
+      "2xl": ["24px", {lineHeight: "30px", letterSpacing: "-1px", fontWeight: "400",}],
+      "xl": ["24px", {lineHeight: "30px", letterSpacing: "-1px", fontWeight: "500",}],
+      "lg": ["21px", {lineHeight: "30px", letterSpacing: "-0.8px", fontWeight: "400",}],
+      "base": ["17px", {lineHeight: "25px", letterSpacing: "-0.7px", fontWeight: "400",}],
+      "sm": ["15px", {lineHeight: "23px", letterSpacing: "-0.6px", fontWeight: "400",}],
+      "caption1": ["20px", {lineHeight: "24px", letterSpacing: "-0.6px", fontWeight: "400",}],
+      "caption2": ["18px", {lineHeight: "20px", letterSpacing: "-0.3px", fontWeight: "400",}],
+      "caption3": ["16px", {lineHeight: "18px", letterSpacing: "-0.5px", fontWeight: "400",}],
+      "caption4": ["13px", {lineHeight: "15px", letterSpacing: "-0.2px", fontWeight: "400",}],
+    },
+    extend: {
+      backgroundImage: {
+        "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
+        "gradient-conic":
+          "conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))",
+      },
+    },
+  },
+  plugins: [],
+};
+export default config;
+
+_____________________________________________________________________
+
+/Users/lambda/Tutoriais/blog-post/frontend/src/styles/globals.css fully copied
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+@layer base {
+  html {
+    font-family: inter, system-ui, sans-serif;
+  }
+}
+
+a:hover {
+  @apply text-primary
+}
+
+.animate,
+a,
+a:hover {
+  transition: all 0.2s ease-in-out
+}
+
+_____________________________________________________________________
+
+/Users/lambda/Tutoriais/blog-post/frontend/src/ui/design-system/typography/Typography.tsx
+
+import React, {FC} from "react";
+import clsx from "clsx";
+
+type TypographyVariantType = "display" | "h1" | "h2" | "h3" | "h4" | "h5" | "lead" | "body-lg" | "body-base" | "body-sm" | "caption-1" | "caption-2" | "caption-3" | "caption-4";
+type TypographyComponentType = "div" | "span" | "p" | "h1" | "h2" | "h3";
+type TypographyThemeType = "black" | "gray" | "white" | "primary" | "secondary" | "danger" | "warning" | "success";
+type TypographyWeightType = "regular" | "medium";
+
+// on peut exporter le type
+
+interface ITypographyProps {
+    variant?: TypographyVariantType;
+    component?: TypographyComponentType ;
+    theme?: TypographyThemeType;
+    weight?: TypographyWeightType;
+    className?: string;
+    children: React.ReactNode;
+}
+
+const variantStyles: Record<TypographyVariantType, string> = {
+    display: "text-8xl",
+    h1: "text-7xl",
+    h2: "text-6xl",
+    h3: "text-5xl",
+    h4: "text-4xl",
+    h5: "text-3xl",
+    lead: "text-2xl",
+    "body-lg": 'text-lg',
+    "body-base": 'text-base',
+    "body-sm": 'text-sm',
+    "caption-1": "text-caption1",
+    "caption-2": "text-caption2",
+    "caption-3": "text-caption3",
+    "caption-4": "text-caption4",
+};
+
+const colorStyles: Record<TypographyThemeType, string> = {
+    black: "text-gray",
+    gray: "text-gray-600",
+    white: "text-white",
+    primary: "text-primary",
+    secondary: "text-secondary",
+    danger: "text-alert-danger",
+    warning: "text-alert-warning",
+    success: "text-alert-success"
+}
+export const Typography: FC<ITypographyProps> = ({
+    variant = "h1",
+    component : Component ="div",
+    theme = "black",
+    weight = "regular",
+    className,
+    children,
+ }) => {
+    
+    
+    return(
+        <Component className={clsx(variantStyles[variant], colorStyles[theme], className, weight === "medium" && "font-medium")}>
+            {children}
+        </Component>
+    );                      
+}
+
+_____________________________________________________________________
+
+/Users/lambda/dev/projetos/almoxarifado/frontend/vite.config.ts
+
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+import tailwindcss from 'tailwindcss';
+import autoprefixer from 'autoprefixer';
+
+export default defineConfig({
+  plugins: [react()],
+  base: '/almoxarifado/',
+
+  css: {
+    postcss: {
+      plugins: [
+        tailwindcss(),
+        autoprefixer(),
+      ],
+    },
+  },
+
+  server: {
+    proxy: {
+      '/almoxarifado/api': {
+        target: 'http://127.0.0.1:8000',
+        changeOrigin: true,
+        rewrite: (path) =>
+          path.replace(/^\/almoxarifado\/api/, ''),
+      },
+    },
+  },
+});
